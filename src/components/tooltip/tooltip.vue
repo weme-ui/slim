@@ -40,7 +40,11 @@ const forwarded = useForwardPropsEmits(delegated, emits)
 const triggerProps = toRef(() => props.triggerProps)
 const portalProps = toRef(() => props.portalProps)
 const contentProps = toRef(
-  () => defu(props.contentProps, { sideOffset: 6, collisionPadding: 6 }) as TooltipContentProps,
+  () =>
+    defu(props.contentProps, {
+      sideOffset: 6,
+      collisionPadding: 6,
+    }) as TooltipContentProps,
 )
 
 const side = computed(() => {

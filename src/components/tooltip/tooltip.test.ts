@@ -1,9 +1,9 @@
 import type { VueWrapper } from '@vue/test-utils'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { TooltipProvider } from 'reka-ui'
 import { afterEach, describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
-import { defineComponent, h, nextTick } from 'vue'
+import { defineComponent, h } from 'vue'
 import { useTooltipStyle } from './tooltip.style'
 import Tooltip from './tooltip.vue'
 
@@ -39,8 +39,8 @@ function tooltipContent() {
 }
 
 async function flush() {
-  await nextTick()
-  await nextTick()
+  await flushPromises()
+  await expect.poll(() => tooltipContent()).toBeTruthy()
 }
 
 afterEach(() => {
