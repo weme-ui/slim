@@ -2,8 +2,6 @@ import type { Theme } from '@weme-ui/unocss-preset'
 import { presetWemeUI } from '@weme-ui/unocss-preset'
 import { defineConfig } from 'unocss'
 
-const steps = Array.from({ length: 12 }, (_, index) => index + 1)
-
 export default defineConfig<Theme>({
   presets: [
     presetWemeUI({
@@ -42,12 +40,6 @@ export default defineConfig<Theme>({
       },
     }),
   ],
-
-  safelist: ['accent', 'neutral'].flatMap((name) => steps.map((step) => `bg-${name}-${step}`)),
-
-  // safelist: steps.map((step) =>
-  //   ['accent', 'neutral'].map((name) => `bg-${name}-${step}`).join(' '),
-  // ),
 
   content: {
     pipeline: {
