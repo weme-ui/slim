@@ -6,7 +6,7 @@ import { createTV } from 'tailwind-variants/lite'
 
 export { type VariantProps }
 
-export const twMerge = extendTailwindMerge<any>({
+const twMerge = extendTailwindMerge<any>({
   extend: {
     theme: {
       text: [(value: string) => !Number.isNaN(Number(value))],
