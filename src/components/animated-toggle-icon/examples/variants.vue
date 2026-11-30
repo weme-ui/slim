@@ -2,27 +2,27 @@
 import { ref } from 'vue'
 import AnimatedToggleIcon from '../animated-toggle-icon.vue'
 
-const variants = ['scale', 'forward', 'backward'] as const
-const active = ref(false)
+const like = ref(false)
+const backward = ref(false)
+const forward = ref(false)
 </script>
 
 <template>
   <div class="flex flex-wrap gap-3 items-center">
-    <button
-      v-for="variant in variants"
-      :key="variant"
-      type="button"
-      class="inline-flex items-center"
-      :aria-label="variant"
-      @click="active = !active"
-    >
+    <button @click="like = !like">
       <AnimatedToggleIcon
-        :variant="variant"
-        icon="ri:heart-line"
-        active-icon="ri:heart-fill"
-        :active="active"
-        class="text-lg"
+        icon="mingcute:heart-line"
+        active-icon="mingcute:heart-fill"
+        :active="like"
       />
+    </button>
+
+    <button @click="backward = !backward">
+      <AnimatedToggleIcon icon="mingcute:left-line" variant="backward" :active="backward" />
+    </button>
+
+    <button @click="forward = !forward">
+      <AnimatedToggleIcon icon="mingcute:right-line" variant="forward" :active="forward" />
     </button>
   </div>
 </template>

@@ -53,17 +53,18 @@ const animate = computed(() => motions[props.variant])
   <AnimatePresence mode="wait">
     <Motion
       :key="active ? 'active' : 'inactive'"
-      v-bind="$attrs"
-      :data-slot="$attrs['data-slot'] || 'animated-toggle-icon'"
-      :data-active="toBoolDataAttrValue(active)"
       :initial="animate.initial"
       :animate="animate.animate"
       :exit="animate.exit"
       :transition="animate.transition"
-      :class="props.class"
       as-child
     >
-      <Icon :name="active ? activeIcon || icon : icon" />
+      <Icon
+        :name="active ? activeIcon || icon : icon"
+        :data-slot="$attrs['data-slot'] || 'animated-toggle-icon'"
+        :data-active="toBoolDataAttrValue(active)"
+        :class="props.class"
+      />
     </Motion>
   </AnimatePresence>
 </template>
