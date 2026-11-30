@@ -57,6 +57,41 @@ describe('button-group', () => {
   })
 
   describe('given a group with two buttons', () => {
+    it('forwards variant, size, and scalable to child buttons', () => {
+      const wrapper = mount(ButtonGroup, {
+        props: { size: 'sm', gap: 'md' },
+        slots: {
+          default: () => [h(Button, { label: 'One' }), h(Button, { label: 'Two' })],
+        },
+      })
+      const buttons = wrapper.findAllComponents(Button)
+      expect(buttons).toHaveLength(2)
+      expect(buttons[0].props('variant')).toBe('outline')
+      expect(buttons[0].props('size')).toBe('sm')
+      expect(buttons[0].props('scalable')).toBe(true)
+      wrapper.unmount()
+
+      const joined = mount(ButtonGroup, {
+        props: { gap: 'none' },
+        slots: {
+          default: () => [h(Button, { label: 'One' }), h(Button, { label: 'Two' })],
+        },
+      })
+      expect(joined.findAllComponents(Button)[0].props('scalable')).toBe(false)
+      joined.unmount()
+    })
+
+    it('renders a separator between items when separator is true', () => {
+      const wrapper = mount(ButtonGroup, {
+        props: { separator: true },
+        slots: {
+          default: () => [h(Button, { label: 'One' }), h(Button, { label: 'Two' })],
+        },
+      })
+      expect(wrapper.findAll('[class*="bg-border"]')).toHaveLength(1)
+      wrapper.unmount()
+    })
+
     it('exposes role=group and has no accessibility violations', async () => {
       const wrapper = mount(ButtonGroup, {
         attachTo: document.body,
