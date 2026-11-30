@@ -7,14 +7,13 @@ import { cn } from '~/utils/styles'
 
 const props = defineProps<IconProps>()
 const delegated = reactiveOmit(props, 'name', 'class')
-
-const resolvedIcon = computed(() => props.icon ?? props.name)
+const resolvedIcon = computed(() => props.name ?? props.icon)
 </script>
 
 <template>
   <Icon
     v-bind="delegated"
-    data-slot="icon"
+    :data-slot="$attrs['data-slot'] || 'icon'"
     :icon="resolvedIcon"
     :class="cn('outline-none shrink-0 pointer-events-none', props.class)"
   />
