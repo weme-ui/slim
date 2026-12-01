@@ -3,9 +3,11 @@ import type { PopoverArrowProps, PopoverContentProps } from 'reka-ui'
 import type { PopoverEmits, PopoverMode, PopoverProps } from './popover.props'
 import { reactivePick } from '@vueuse/core'
 import { defu } from 'defu'
+import { AnimatePresence, Motion } from 'motion-v'
 import { useForwardPropsEmits } from 'reka-ui'
 import { HoverCard, Popover } from 'reka-ui/namespaced'
-import { computed, toRef } from 'vue'
+import { computed, ref, toRef } from 'vue'
+import { usePopoverContent } from '~/composables/use-popover-content'
 import { cn } from '~/utils/styles'
 import { usePopoverStyle } from './popover.style'
 
@@ -29,6 +31,7 @@ const delegated =
     : reactivePick(props, 'defaultOpen', 'open', 'modal')
 const forwarded = useForwardPropsEmits(delegated, emits)
 
+const open = ref(false)
 const arrowProps = toRef(() => props.arrow as PopoverArrowProps)
 const portalProps = toRef(() => props.portal)
 const contentProps = toRef(
@@ -59,6 +62,13 @@ const contentEvents = computed(() => {
   return {}
 })
 
+const morph = usePopoverContent({
+  open,
+  height: 'auto',
+  side: contentProps.value.side,
+  sideOffset: contentProps.value.sideOffset,
+})
+
 const Component = computed(() => (props.mode === 'hover' ? HoverCard : Popover))
 
 const ui = computed(() =>
@@ -70,6 +80,7 @@ const ui = computed(() =>
 
 <template>
   <Component.Root
+    v-model:open="open"
     v-slot="{ open, close }: { open: boolean; close?: () => void }"
     v-bind="forwarded"
   >
@@ -95,18 +106,24 @@ const ui = computed(() =>
     </Component.Anchor>
 
     <Component.Portal v-bind="portalProps">
-      <Component.Content
-        v-bind="{ ...contentProps, ...$attrs }"
-        :class="cn(ui.content(), props.ui?.content)"
-        v-on="contentEvents"
-      >
-        <slot name="content" v-bind="close ? { close } : {}" />
-        <Component.Arrow
-          v-if="!!arrow"
-          v-bind="arrowProps"
-          :class="cn(ui.arrow(), props.ui?.arrow)"
-        />
-      </Component.Content>
+      <AnimatePresence>
+        <Component.Content
+          v-bind="{ ...contentProps, ...$attrs }"
+          :class="cn(ui.content(), props.ui?.content)"
+          v-on="contentEvents"
+          as-child
+        >
+          <Motion :initial="morph.initial" :animate="morph.animate" :transition="morph.transition">
+            <slot name="content" v-bind="close ? { close } : {}" />
+
+            <Component.Arrow
+              v-if="!!arrow"
+              v-bind="arrowProps"
+              :class="cn(ui.arrow(), props.ui?.arrow)"
+            />
+          </Motion>
+        </Component.Content>
+      </AnimatePresence>
     </Component.Portal>
   </Component.Root>
 </template>

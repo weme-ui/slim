@@ -4,9 +4,8 @@ import { createVariants } from '~/utils/styles'
 export const usePopoverStyle = createVariants({
   slots: {
     content: [
-      'bg-popover rounded-lg shadow-xl ring-(~ border)',
-      'pointer-events-auto origin-$reka-popover-content-transform-origin focus:outline-none',
-      'data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out',
+      'bg-popover rounded-lg shadow-xl ring-(~ border) z-popover pointer-events-auto focus:outline-none',
+      'will-change-[height,transform,opacity] origin-$reka-popover-content-transform-origin',
     ].join(' '),
     arrow: 'fill-popover stroke-border',
   },
