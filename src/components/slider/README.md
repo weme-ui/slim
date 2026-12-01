@@ -12,36 +12,36 @@ pnpm dlx @weme-ui/weme-ui add slider
 
 ## Props
 
-| 属性                    | 说明                                                                                                      | 类型                         | 默认值         |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
-| `as`                    | 根节点渲染为的元素或组件（Reka UI `Primitive`）                                                           | `AsTag \| Component`         | `'span'`       |
-| `asChild`               | 合并到子元素上渲染（Reka UI composition）                                                                 | `boolean`                    | `false`        |
-| `modelValue`            | 受控值（拇指个数等于数组长度）；可用 `v-model`                                                            | `number[] \| null`           | —              |
-| `defaultValue`          | 非受控初始值                                                                                              | `number[]`                   | `[0]`          |
-| `min`                   | 最小值                                                                                                    | `number`                     | `0`            |
-| `max`                   | 最大值                                                                                                    | `number`                     | `100`          |
-| `step`                  | 步进                                                                                                      | `number`                     | `1`            |
-| `minStepsBetweenThumbs` | 多拇指时允许的最小间隔（以 `step` 计）                                                                    | `number`                     | `0`            |
-| `orientation`           | 方向                                                                                                      | `'horizontal' \| 'vertical'` | `'horizontal'` |
-| `dir`                   | 阅读方向；未传时继承 `ConfigProvider`                                                                     | `'ltr' \| 'rtl'`             | —              |
-| `inverted`              | 是否视觉反转（并反转部分方向键）                                                                          | `boolean`                    | `false`        |
-| `thumbAlignment`        | 拇指与轨道的对齐：`contain` 夹在轨道内，`overflow` 可超出                                                 | `'contain' \| 'overflow'`    | `'contain'`    |
-| `size`                  | 尺寸                                                                                                      | `'sm' \| 'md' \| 'lg'`       | `'md'`         |
-| `showSteps`             | 是否在轨道上画步进点（最多 11 个，按 10% 均分）                                                           | `boolean`                    | —              |
-| `showMarks`             | 是否显示 0% / 50% / 100% 刻度文案（非 `inverted` 时两端为 `max` / `min`，中点为 `(max ?? 100) / 2`）      | `boolean`                    | —              |
-| `name`                  | 随表单提交的字段名；未传时回退到 FormField Context                                                        | `string`                     | —              |
-| `required`              | 是否必填；会与 FormField Context 的 `required` 合并                                                       | `boolean`                    | —              |
-| `disabled`              | 是否禁用；会与 FormField Context 的 `disabled` 合并                                                       | `boolean`                    | `false`        |
-| `unstyled`              | 移除样式变体类，仅保留结构                                                                                | `boolean`                    | —              |
-| `class`                 | `SliderRoot` 额外 class                                                                                   | `any`                        | —              |
-| `ui`                    | 覆盖 slots 样式（`wrapper` / `root` / `track` / `range` / `thumb` / `steps` / `step` / `marks` / `mark`） | `Partial<SliderStyleSlots>`  | —              |
+| 属性                    | 说明                                                                                                                             | 类型                         | 默认值         |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
+| `as`                    | 根节点渲染为的元素或组件（Reka UI `Primitive`）                                                                                  | `AsTag \| Component`         | `'span'`       |
+| `asChild`               | 合并到子元素上渲染（Reka UI composition）                                                                                        | `boolean`                    | `false`        |
+| `modelValue`            | 受控值（拇指个数等于数组长度）；可用 `v-model`                                                                                   | `number[] \| null`           | —              |
+| `defaultValue`          | 非受控初始值                                                                                                                     | `number[]`                   | `[0]`          |
+| `min`                   | 最小值                                                                                                                           | `number`                     | `0`            |
+| `max`                   | 最大值                                                                                                                           | `number`                     | `100`          |
+| `step`                  | 步进                                                                                                                             | `number`                     | `1`            |
+| `minStepsBetweenThumbs` | 多拇指时允许的最小间隔（以 `step` 计）                                                                                           | `number`                     | `0`            |
+| `orientation`           | 方向                                                                                                                             | `'horizontal' \| 'vertical'` | `'horizontal'` |
+| `dir`                   | 阅读方向；未传时继承 `ConfigProvider`                                                                                            | `'ltr' \| 'rtl'`             | —              |
+| `inverted`              | 是否视觉反转（并反转部分方向键）                                                                                                 | `boolean`                    | `false`        |
+| `thumbAlignment`        | 拇指与轨道的对齐：`contain` 夹在轨道内，`overflow` 可超出                                                                        | `'contain' \| 'overflow'`    | `'contain'`    |
+| `size`                  | 尺寸                                                                                                                             | `'sm' \| 'md' \| 'lg'`       | `'md'`         |
+| `showSteps`             | 是否在轨道上画步进点（最多 11 个，按 10% 均分）                                                                                  | `boolean`                    | —              |
+| `showMarks`             | 是否显示 0% / 50% / 100% 刻度文案。非 `inverted` 时 0% 为 `min`、100% 为 `max`；`inverted` 时两端对调。中点为 `(max ?? 100) / 2` | `boolean`                    | —              |
+| `name`                  | 随表单提交的字段名；未传时回退到 FormField Context                                                                               | `string`                     | —              |
+| `required`              | 是否必填；会与 FormField Context 的 `required` 合并                                                                              | `boolean`                    | —              |
+| `disabled`              | 是否禁用；会与 FormField Context 的 `disabled` 合并                                                                              | `boolean`                    | `false`        |
+| `unstyled`              | 移除样式变体类，仅保留结构                                                                                                       | `boolean`                    | `false`        |
+| `class`                 | `SliderRoot` 额外 class                                                                                                          | `any`                        | —              |
+| `ui`                    | 覆盖 slots 样式（`wrapper` / `root` / `track` / `range` / `thumb` / `steps` / `step` / `marks` / `mark`）                        | `Partial<SliderStyleSlots>`  | —              |
 
 ## Events
 
-| 事件                | 说明                                                    | 参数              |
-| ------------------- | ------------------------------------------------------- | ----------------- |
-| `update:modelValue` | 值变更时触发（含 `v-model`）；由 Reka `SliderRoot` 转发 | `value: number[]` |
-| `valueCommit`       | 一次拖动或按键结束后触发；由 Reka `SliderRoot` 转发     | `value: number[]` |
+| 事件                | 说明                                                    | 参数                           |
+| ------------------- | ------------------------------------------------------- | ------------------------------ |
+| `update:modelValue` | 值变更时触发（含 `v-model`）；由 Reka `SliderRoot` 转发 | `value: number[] \| undefined` |
+| `valueCommit`       | 一次拖动或按键结束后触发；由 Reka `SliderRoot` 转发     | `value: number[]`              |
 
 ## Accessibility
 

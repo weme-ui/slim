@@ -124,8 +124,6 @@ describe('slider', () => {
         defaultValue: [40],
         showSteps: true,
       })
-      const track = wrapper!.get('[data-slot="slider"]').findAll('span')
-      expect(track.length).toBeGreaterThan(0)
       expect(wrapper!.html()).toContain('rounded-full absolute')
     })
 

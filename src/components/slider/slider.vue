@@ -48,7 +48,8 @@ const isSlidingFromLeft = computed(
 )
 const direction = computed(() => (isSlidingFromLeft.value ? 1 : -1))
 
-const thumbSize = useElementSize(thumbElement)
+const measureThumb = computed(() => toBoolValue(props.showSteps) || toBoolValue(props.showMarks))
+const thumbSize = useElementSize(computed(() => (measureThumb.value ? thumbElement.value : null)))
 const orientationSize = computed(() =>
   props.orientation === 'horizontal' ? thumbSize.width.value : thumbSize.height.value,
 )
@@ -135,7 +136,7 @@ function handlePress(value: number | null) {
           as-child
         >
           <SliderThumb
-            :ref="thumbRef"
+            :ref="idx === 1 ? thumbRef : undefined"
             :aria-pressed="toBoolAriaValue(pressed === idx)"
             :class="cn(ui.thumb(), props.ui?.thumb)"
             @pointerdown="handlePress(idx)"
