@@ -79,7 +79,7 @@ const ui = computed(() =>
       :reference="reference"
       :data-mode="mode"
       :class="props.class"
-      as-child
+      :as-child="asChild"
     >
       <slot :open="open" />
     </Component.Trigger>
@@ -89,7 +89,7 @@ const ui = computed(() =>
       data-slot="popover-anchor"
       :reference="reference"
       :class="props.class"
-      as-child
+      :as-child="asChild"
     >
       <slot name="anchor" v-bind="close ? { close } : {}" />
     </Component.Anchor>

@@ -22,6 +22,7 @@ export interface PopoverProps<M extends PopoverMode = PopoverMode>
   portal?: Partial<PopoverPortalProps>
   reference?: HoverCardTriggerProps['reference']
   dismissible?: boolean
+  asChild?: boolean
   class?: any
   ui?: Partial<PopoverStyleSlots>
 }
