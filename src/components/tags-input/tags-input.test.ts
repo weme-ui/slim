@@ -1,5 +1,5 @@
 import type { TagsInputValue } from './tags-input.props'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { defineComponent, h, nextTick, ref } from 'vue'
@@ -188,10 +188,11 @@ describe('tags-input', () => {
       const { wrapper, model } = mountTagsInput({
         modelValue: ['design', 'vue'],
       })
-      const deleteButtons = wrapper.findAll('button[type="button"]')
-      expect(deleteButtons.length).toBeGreaterThanOrEqual(2)
-
-      await deleteButtons[0].trigger('click')
+      await flushPromises()
+      const items = wrapper.findAll('[data-reka-collection-item]')
+      expect(items).toHaveLength(2)
+      await items[0].get('button[type="button"]').trigger('click')
+      await flushPromises()
       await nextTick()
 
       expect(model.value).toEqual(['vue'])

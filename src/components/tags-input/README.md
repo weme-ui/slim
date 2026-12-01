@@ -14,10 +14,10 @@ pnpm dlx @weme-ui/weme-ui add tags-input
 
 | 属性           | 说明                                                                                                                      | 类型                                | 默认值            |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------- |
-| `as`           | 根节点渲染为的元素或组件（Reka UI `Primitive`）                                                                           | `any`                               | `'div'`           |
+| `as`           | 根节点渲染为的元素或组件（Reka UI `Primitive`）                                                                           | `AsTag \| Component`                | `'div'`           |
 | `asChild`      | 是否合并到子元素（Reka UI `Primitive`）                                                                                   | `boolean`                           | `false`           |
 | `modelValue`   | 受控标签列表；可用 `v-model`；`TagsInputValue` 为 `string`                                                                | `TagsInputValue[] \| null`          | —                 |
-| `defaultValue` | 非受控初始标签列表                                                                                                        | `TagsInputValue[]`                  | —                 |
+| `defaultValue` | 非受控初始标签列表                                                                                                        | `TagsInputValue[]`                  | `[]`              |
 | `variant`      | 外观变体                                                                                                                  | `'soft' \| 'outline'`               | `'soft'`          |
 | `size`         | 尺寸                                                                                                                      | `'sm' \| 'md' \| 'lg'`              | `'md'`            |
 | `placeholder`  | 输入框占位文案                                                                                                            | `string`                            | —                 |
@@ -35,7 +35,7 @@ pnpm dlx @weme-ui/weme-ui add tags-input
 | `convertValue` | 将输入字符串转为标签值（对象值场景必填）                                                                                  | `(value: string) => TagsInputValue` | —                 |
 | `displayValue` | 标签展示文案                                                                                                              | `(value: TagsInputValue) => string` | —                 |
 | `dir`          | 阅读方向；未传时继承 `ConfigProvider`                                                                                     | `'ltr' \| 'rtl'`                    | —                 |
-| `unstyled`     | 移除样式变体类，仅保留结构                                                                                                | `boolean`                           | —                 |
+| `unstyled`     | 移除样式变体类，仅保留结构                                                                                                | `boolean`                           | `false`           |
 | `id`           | 控件 `id`；未传时回退到 FormField Context                                                                                 | `string`                            | —                 |
 | `name`         | 控件 `name`；未传时回退到 FormField Context                                                                               | `string`                            | —                 |
 | `required`     | 是否必填；会与 FormField Context 的 `required` 合并                                                                       | `boolean`                           | —                 |
@@ -77,3 +77,4 @@ pnpm dlx @weme-ui/weme-ui add tags-input
 | `Backspace`                | 光标在输入开头且无选中标签时选中末个标签；已选中时删除该标签         |
 | `Delete`                   | 已选中标签时删除该标签                                               |
 | `ArrowLeft` / `ArrowRight` | 光标在输入开头时在标签间移动选中（Roving）；离开末个标签后回到输入框 |
+| `Home` / `End`             | 已选中标签时移到第一个 / 最后一个标签                                |
