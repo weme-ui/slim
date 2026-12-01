@@ -25,6 +25,13 @@ export function usePopoverContent(
   const side = toValue(options.side) || 'bottom'
   const sideOffset = toValue(options.sideOffset) || 6
 
+  const animateY = computed(() => {
+    if (side === 'left' || side === 'right') {
+      return side === 'left' ? -sideOffset : sideOffset
+    }
+    return side === 'bottom' ? sideOffset : -sideOffset
+  })
+
   return computed(() => ({
     initial: {
       height: 0,
@@ -34,7 +41,7 @@ export function usePopoverContent(
     animate: {
       height,
       opacity: open.value ? 1 : 0,
-      y: open.value ? (side === 'bottom' ? sideOffset : -sideOffset) : 0,
+      y: open.value ? animateY.value : 0,
     },
     transition: {
       type: 'spring',
