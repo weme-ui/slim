@@ -24,7 +24,7 @@ pnpm dlx @weme-ui/weme-ui add toggle-button
 | `icon`         | 未按下态图标（Iconify）；有值时用 `AnimatedToggleIcon` | `IconifyIconProps['icon']`        | —          |
 | `activeIcon`   | 按下态图标（Iconify）；未传时按下态回退到 `icon`       | `IconifyIconProps['icon']`        | —          |
 | `scalable`     | 指针按下时是否缩放（禁用时不生效）                     | `boolean`                         | `true`     |
-| `unstyled`     | 移除样式变体类，仅保留结构                             | `boolean`                         | —          |
+| `unstyled`     | 移除样式变体类，仅保留结构                             | `boolean`                         | `false`    |
 | `disabled`     | 是否禁用                                               | `boolean`                         | `false`    |
 | `name`         | 随表单提交的字段名                                     | `string`                          | —          |
 | `required`     | 是否必填                                               | `boolean`                         | —          |
@@ -45,7 +45,7 @@ pnpm dlx @weme-ui/weme-ui add toggle-button
 
 ## Accessibility
 
-默认渲染为原生 `button`（Reka UI `Toggle` / `Primitive`）。开关状态走 `data-state`（`on` / `off`）。指针按下时 `aria-pressed`（给缩放动效用）。根节点设置 `data-slot="toggle-button"`。禁用时带 `disabled` 与 `data-disabled`。有 `name` 且在表单里时，Reka 会再画一个隐藏的 checkbox 用来提交。仅图标、没有可见文案时请加 `aria-label`。
+默认渲染为原生 `button`（Reka UI `Toggle` / `Primitive`）。开关状态走 `data-state`（`on` / `off`）。指针按下时 `aria-pressed`（给缩放动效用）。根节点设置 `data-slot="toggle-button"`；有 `icon` 时图标节点是 `data-slot="toggle-button-icon"`。禁用时带 `disabled` 与 `data-disabled`。有 `name` 且在表单里时，Reka 会再画一个隐藏的 checkbox 用来提交。仅图标、没有可见文案时请加 `aria-label`。
 
 ### Keyboard Interactions
 

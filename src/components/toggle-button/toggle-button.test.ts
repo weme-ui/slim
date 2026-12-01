@@ -149,7 +149,7 @@ describe('toggle-button', () => {
         'aria-label': 'Favorite',
       })
       await nextTick()
-      expect(wrapper.find('[data-slot="animated-toggle-icon"]').exists()).toBe(true)
+      expect(wrapper.find('[data-slot="toggle-button-icon"]').exists()).toBe(true)
       wrapper.unmount()
     })
   })
