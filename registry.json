@@ -243,6 +243,11 @@
         {
           "type": "component",
           "kind": "example",
+          "path": "src/components/animated-toggle-icon/examples/variants.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
           "path": "src/components/animated-toggle-icon/examples/states.vue"
         },
         {
