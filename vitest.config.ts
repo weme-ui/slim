@@ -12,6 +12,7 @@ export default defineConfig({
     alias: {
       '~': resolve('./src'),
       '@iconify/vue': resolve('./test/iconify-vue.stub.ts'),
+      'virtual:weme-ui-config': resolve('./test/weme-ui-config.stub.ts'),
     },
   },
   test: {
