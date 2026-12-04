@@ -3,11 +3,11 @@ import { createVariants } from '~/utils/styles'
 
 export const useBreadcrumbStyle = createVariants({
   slots: {
-    root: 'flex items-center text-subtle',
-    list: 'flex items-center gap-2',
-    item: 'flex items-center gap-2',
-    link: 'flex items-center gap-2 text-nowrap',
-    icon: '',
+    root: 'text-subtle',
+    list: '',
+    item: '',
+    link: 'text-nowrap',
+    icon: 'text-muted',
     separator: 'text-muted',
     separatorIcon: '',
   },
@@ -25,10 +25,15 @@ export const useBreadcrumbStyle = createVariants({
     },
     linkable: {
       true: {
-        link: 'hover:(text-highlighted underline underline-offset-2)',
+        link: 'hover:(text-highlighted underline underline-offset-4 decoration-dotted)',
       },
     },
   },
+
+  compoundSlots: [
+    { slots: ['root', 'list', 'item', 'link'], class: 'flex items-center' },
+    { slots: ['list', 'item', 'link'], class: 'gap-2' },
+  ],
 })
 
 export type BreadcrumbStyleSlots = (typeof useBreadcrumbStyle)['slots']

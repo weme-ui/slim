@@ -368,6 +368,14 @@ defineProps<{
       </span>
     </div>
 
+    <div v-else-if="name === 'breadcrumb'" class="g-crumb">
+      <i class="g-bar is-sm" />
+      <span class="g-crumb-sep" />
+      <i class="g-bar is-sm" />
+      <span class="g-crumb-sep" />
+      <i class="g-bar is-sm g-bar-on" />
+    </div>
+
     <div v-else-if="name === 'link'" class="g-link">
       <span class="g-link-text" />
       <span class="g-link-arrow" />
@@ -1407,6 +1415,19 @@ defineProps<{
 
 .g-activity .is-foot {
   margin-top: auto;
+}
+
+.g-crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.g-crumb-sep {
+  width: 0.45rem;
+  height: 0.7rem;
+  border-right: 1.5px solid var(--ink-soft);
+  transform: rotate(18deg);
 }
 
 .g-nav {

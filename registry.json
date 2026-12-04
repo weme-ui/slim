@@ -609,6 +609,36 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/breadcrumb/breadcrumb.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/breadcrumb/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/with-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/separator-icon.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/breadcrumb/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/breadcrumb/breadcrumb.test.ts"
         }
       ],
       "registryDependencies": ["icon", "link"],
@@ -4125,6 +4155,7 @@
           "path": "src/composables/use-popover-content.md"
         }
       ],
+      "dependencies": ["motion-v"],
       "meta": {
         "docs.category": "composables",
         "docs.categoryLabel": "Composables"
@@ -4141,6 +4172,16 @@
           "type": "composable",
           "kind": "file",
           "path": "src/composables/use-theme.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "test",
+          "path": "src/composables/use-theme.test.ts"
+        },
+        {
+          "type": "composable",
+          "kind": "doc",
+          "path": "src/composables/use-theme.md"
         }
       ],
       "devDependencies": ["@weme-ui/colors"],
