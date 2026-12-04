@@ -47,5 +47,30 @@ describe('usePopoverContent', () => {
         y: -6,
       })
     })
+
+    it('uses horizontal initial y and zero animate y for left and right', () => {
+      const open = ref(true)
+      const left = usePopoverContent({
+        open,
+        height: 80,
+        side: 'left',
+        sideOffset: 6,
+      })
+      expect(left.value.initial).toMatchObject({ y: -6 })
+      expect(left.value.animate).toMatchObject({
+        height: 80,
+        opacity: 1,
+        y: 0,
+      })
+
+      const right = usePopoverContent({
+        open,
+        height: 80,
+        side: 'right',
+        sideOffset: 8,
+      })
+      expect(right.value.initial).toMatchObject({ y: -8 })
+      expect(right.value.animate).toMatchObject({ y: 0 })
+    })
   })
 })

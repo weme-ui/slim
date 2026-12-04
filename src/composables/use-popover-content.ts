@@ -25,9 +25,16 @@ export function usePopoverContent(
   const side = toValue(options.side) || 'bottom'
   const sideOffset = toValue(options.sideOffset) || 6
 
+  const initialY = computed(() => {
+    if (side === 'left' || side === 'right') {
+      return -sideOffset
+    }
+    return 0
+  })
+
   const animateY = computed(() => {
     if (side === 'left' || side === 'right') {
-      return side === 'left' ? -sideOffset : sideOffset
+      return 0
     }
     return side === 'bottom' ? sideOffset : -sideOffset
   })
@@ -36,7 +43,7 @@ export function usePopoverContent(
     initial: {
       height: 0,
       opacity: 0,
-      y: 0,
+      y: initialY.value,
     },
     animate: {
       height,
