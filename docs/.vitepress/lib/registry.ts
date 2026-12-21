@@ -1,5 +1,6 @@
 import type { DefaultTheme, Header } from 'vitepress'
 import type { ApiRow } from './markdown.ts'
+import { applyTokenShortKeys } from '@weme-ui/utilities'
 import registryJson from '../../../registry.json' with { type: 'json' }
 import {
   extractLead,
@@ -287,6 +288,23 @@ export function cssVarsToRows(cssVars: Record<string, Record<string, string>> = 
   return rows
 }
 
+function cssVarUtilityClass(theme: string, name: string): string {
+  const shortKey = applyTokenShortKeys(`${theme}-${name}`)
+
+  if (name === 'width' || name.endsWith('-width')) return `w-${shortKey.replace(/-width$/, '')}`
+  if (name === 'height' || name.endsWith('-height')) return `h-${shortKey.replace(/-height$/, '')}`
+  if (name === 'size' || name.endsWith('-size')) return `size-${shortKey.replace(/-size$/, '')}`
+  if (
+    name === 'bg' ||
+    name === 'background' ||
+    name.endsWith('-bg') ||
+    name.endsWith('-background')
+  )
+    return `bg-${shortKey.replace(/-bg$/, '')}`
+
+  return `bg-${shortKey}`
+}
+
 export function cssVarsExampleClass(
   cssVars: Record<string, Record<string, string>> = {},
 ): string | undefined {
@@ -294,8 +312,7 @@ export function cssVarsExampleClass(
   if (!theme) return undefined
   const name = Object.keys(cssVars[theme] || {}).toSorted()[0]
   if (!name) return undefined
-  const stem = name.replace(/-(?:color|bg|background)$/, '')
-  return `bg-${theme}-${stem}`
+  return cssVarUtilityClass(theme, name)
 }
 
 function sectionMap(readme: string): Map<string, string> {
