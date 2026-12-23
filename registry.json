@@ -1057,6 +1057,36 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/color-picker/color-picker.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/color-picker/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-picker/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-picker/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-picker/examples/radius.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-picker/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/color-picker/color-picker.test.ts"
         }
       ],
       "registryDependencies": ["popover", "use-form-field-context"],
@@ -1086,9 +1116,49 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/color-swatch-picker/color-swatch-picker.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/color-swatch-picker/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/orientation.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/type.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/disabled.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/color-swatch-picker/examples/custom.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/color-swatch-picker/color-swatch-picker.test.ts"
         }
       ],
-      "registryDependencies": ["icon", "use-form-field-context"],
+      "registryDependencies": ["use-form-field-context", "use-theme"],
       "meta": {
         "docs.category": "form",
         "docs.categoryLabel": "Form"
@@ -1542,13 +1612,38 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/icon-picker/icon-picker.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/icon-picker/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-picker/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-picker/examples/colors.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/icon-picker/examples/custom.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/icon-picker/icon-picker.test.ts"
         }
       ],
       "registryDependencies": [
         "color-swatch-picker",
         "empty",
-        "icon-stack",
         "icon",
+        "icon-stack",
         "popover",
         "switch",
         "tooltip",
@@ -2581,8 +2676,40 @@
           "type": "component",
           "kind": "file",
           "path": "src/components/popover/popover.props.ts"
+        },
+        {
+          "type": "component",
+          "kind": "doc",
+          "path": "src/components/popover/README.md"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/usage.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/hover.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/sizes.vue"
+        },
+        {
+          "type": "component",
+          "kind": "example",
+          "path": "src/components/popover/examples/with-anchor.vue"
+        },
+        {
+          "type": "component",
+          "kind": "test",
+          "path": "src/components/popover/popover.test.ts"
         }
       ],
+      "registryDependencies": ["use-popover-content"],
+      "dependencies": ["motion-v"],
       "cssVars": {
         "popover": {
           "bg": "neutral.1"
